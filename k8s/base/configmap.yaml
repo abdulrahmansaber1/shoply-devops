@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shoply-config
+data:
+  DB_HOST: '192.168.1.145'
+  DB_PORT: '5432'
+  DB_NAME: shoply
+  OTEL_SERVICE_NAME: shoply
+  LOG_LEVEL: info
+  RABBITMQ_URL: amqp://shoply:shoply@192.168.1.145:5672
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  AUTH_SERVICE_URL: http://auth-service:3001
+  PRODUCTS_SERVICE_URL: http://products-service:3002
+  ORDERS_SERVICE_URL: http://orders-service:3003
+  GATEWAY_PORT: '3000'
+  AUTH_PORT: '3001'
+  PRODUCTS_PORT: '3002'
+  ORDERS_PORT: '3003'
