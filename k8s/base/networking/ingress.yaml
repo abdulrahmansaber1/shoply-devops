@@ -6,7 +6,8 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
   rules:
-    - http:
+    - host: shoply.local
+      http:
         paths:
           - path: /
             pathType: Prefix

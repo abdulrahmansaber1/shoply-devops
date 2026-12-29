@@ -29,8 +29,11 @@ export class ProductsProxyMiddleware implements NestMiddleware {
   private proxy = createProxyMiddleware({
     target: routes.products,
     changeOrigin: true,
-    pathRewrite: (_path, req) =>
-      (req as Request).originalUrl.replace(/^\/api(?=\/)/, ''),
+    pathRewrite: (_path, req) => {
+      const path = (req as Request).originalUrl;
+      if (path === '/products/health') return '/health';
+      return path.replace(/^\/api(?=\/)/, '');
+    },
     on: {
       error: (err, req, res) => {
         (res as Response).status(502).json({

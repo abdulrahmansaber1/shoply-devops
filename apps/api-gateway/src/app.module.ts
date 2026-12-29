@@ -33,7 +33,7 @@ export class AppModule implements NestModule {
     consumer.apply(AuthProxyMiddleware).forRoutes('api/auth');
     consumer
       .apply(ProductsProxyMiddleware)
-      .forRoutes('api/products', 'api/categories');
+      .forRoutes('api/products', 'api/categories', 'products/health');
 
     consumer.apply(OrdersProxyMiddleware).forRoutes('api/cart', 'api/orders');
   }

@@ -25,18 +25,28 @@ spec:
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: postgres-auth
-                  key: username
+                  name: shoply-secrets
+                  key: DB_USERNAME
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgres-auth
-                  key: password
+                  name: shoply-secrets
+                  key: DB_PASSWORD
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
                   name: shoply-secrets
                   key: JWT_SECRET
+            - name: RABBITMQ_DEFAULT_USER
+              valueFrom:
+                secretKeyRef:
+                  name: shoply-secrets
+                  key: RABBITMQ_DEFAULT_USER
+            - name: RABBITMQ_DEFAULT_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: shoply-secrets
+                  key: RABBITMQ_DEFAULT_PASS
           readinessProbe:
             httpGet:
               path: /health

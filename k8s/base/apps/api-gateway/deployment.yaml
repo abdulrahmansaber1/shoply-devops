@@ -14,18 +14,33 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: localhost:5000/shoply/api-gateway:dev
+          image: shoply/api-gateway:dev
           ports:
             - containerPort: 3000
           envFrom:
-            - configMapRef:
-                name: shoply-config
+            - configMapRef: { name: shoply-config }
           env:
+            - name: DB_USERNAME
+              valueFrom:
+                { secretKeyRef: { name: shoply-secrets, key: DB_USERNAME } }
+            - name: DB_PASSWORD
+              valueFrom:
+                { secretKeyRef: { name: shoply-secrets, key: DB_PASSWORD } }
             - name: JWT_SECRET
               valueFrom:
-                secretKeyRef:
-                  name: shoply-secrets
-                  key: JWT_SECRET
+                { secretKeyRef: { name: shoply-secrets, key: JWT_SECRET } }
+            - name: RABBITMQ_DEFAULT_USER
+              valueFrom:
+                {
+                  secretKeyRef:
+                    { name: shoply-secrets, key: RABBITMQ_DEFAULT_USER },
+                }
+            - name: RABBITMQ_DEFAULT_PASS
+              valueFrom:
+                {
+                  secretKeyRef:
+                    { name: shoply-secrets, key: RABBITMQ_DEFAULT_PASS },
+                }
           readinessProbe:
             httpGet:
               path: /health

@@ -117,7 +117,7 @@ because Docker builds use `npm ci`.
 `k8s/overlays/dev`, `staging`, and `prod` compose the base with per-resource
 image and replica patches. The app ConfigMap expects PostgreSQL at `postgres`
 and RabbitMQ at `rabbitmq` in the `shoply` namespace. App database credentials
-come from the `postgres-auth` Secret created by the Postgres Helm chart; the
+come from the `shoply-secrets` Secret created by the Postgres Helm chart; the
 JWT signing key comes from `shoply-secrets`.
 
 Install PostgreSQL, RabbitMQ, and the observability chart first (instructions

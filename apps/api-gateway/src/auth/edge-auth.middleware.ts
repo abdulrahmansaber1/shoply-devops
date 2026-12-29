@@ -13,6 +13,7 @@ const PUBLIC_PATHS = [
   /^\/api\/auth\/login$/,
   /^\/api\/products(\/.*)?$/, // browsing products is public
   /^\/api\/categories(\/.*)?$/, // browsing categories is public
+  /^\/products\/health$/,
   /^\/health$/,
 ];
 
