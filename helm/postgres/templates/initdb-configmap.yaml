@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "shoply-postgres.fullname" . }}-initdb
+  labels:
+    {{- include "shoply-postgres.labels" . | nindent 4 }}
+data:
+  01-schemas.sql: |
+    CREATE SCHEMA IF NOT EXISTS auth;
+    CREATE SCHEMA IF NOT EXISTS products;
+    CREATE SCHEMA IF NOT EXISTS orders;

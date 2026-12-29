@@ -3,11 +3,18 @@ kind: Kustomization
 namespace: shoply
 resources:
   - namespace.yaml
-  - secret.yaml
-  - configmap.yaml
-  - auth-service.yaml
-  - products-service.yaml
-  - orders-service.yaml
-  - api-gateway.yaml
-  - ingress.yaml
-  - otel-collector.yaml
+  - config/shoply-config.yaml
+  - config/shoply-secrets.yaml
+  - networking/ingress.yaml
+  - apps/api-gateway/deployment.yaml
+  - apps/api-gateway/service.yaml
+  - apps/auth-service/deployment.yaml
+  - apps/auth-service/service.yaml
+  - apps/orders-service/deployment.yaml
+  - apps/orders-service/service.yaml
+  - apps/products-service/deployment.yaml
+  - apps/products-service/service.yaml
+  - observability/otel-collector/configmap.yaml
+  - observability/otel-collector/deployment.yaml
+  - observability/otel-collector/service.yaml
+  - observability/otel-collector/servicemonitor.yaml
