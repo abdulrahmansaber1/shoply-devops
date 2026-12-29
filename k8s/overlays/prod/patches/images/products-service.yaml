@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: products-service
+spec:
+  template:
+    spec:
+      containers:
+        - name: products-service
+          image: shoply/products-service:dev

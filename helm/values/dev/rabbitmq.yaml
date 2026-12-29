@@ -1,0 +1,8 @@
+auth:
+  username: shoply
+  password: shoply
+  erlangCookie: shoplycookie
+
+persistence:
+  enabled: true
+  size: 1Gi

@@ -3,5 +3,9 @@ kind: Kustomization
 resources:
   - ../../base
 patches:
-  - path: patch-replicas.yaml
-  - path: patch-image.yaml
+  - path: patches/images/api-gateway.yaml
+  - path: patches/images/auth-service.yaml
+  - path: patches/images/orders-service.yaml
+  - path: patches/images/products-service.yaml
+  - path: patches/replicas/api-gateway.yaml
+  - path: patches/replicas/orders-service.yaml

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: shoply-rabbitmq
+description: Development RabbitMQ broker for Shoply services
+type: application
+version: 0.1.0
+appVersion: '4.1'
